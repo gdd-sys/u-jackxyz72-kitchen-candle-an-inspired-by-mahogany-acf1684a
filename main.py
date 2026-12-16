@@ -22,6 +22,10 @@ def main():
     assert abs(fragrance_total / WAX_GRAMS - 0.08) < 1e-9
     assert abs(WAX_GRAMS + fragrance_total - 194.4) < 1e-9
     assert WICK_GRAMS > 0
+    # fragrance load stays in the safe 6-10% band for soy wax
+    assert 0.06 <= fragrance_total / WAX_GRAMS <= 0.10
+    # jar fill: wax + fragrance, wick tab sits below the pour line
+    assert WAX_GRAMS + fragrance_total + WICK_GRAMS < 200.0
     for phrase in (
         "rich mahogany",
         "black teakwood",
